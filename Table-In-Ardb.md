@@ -20,12 +20,12 @@ Returns the key/column description of the table stored at tablename.
 #### TInsert tablename numkvs key value [key value …]
 Insert keys and column values into a table.
 ##### Examples
-	tinsert mytable 4 dm www.google.com url page1 pv 10 uv 2 
+	tinsert mytable 4 domain www.google.com url page1 pv 10 uv 2 
  
 #### TReplace tablename numkvs key value [key value …]
 Replace keys and column values into a table.
 ##### Examples
-	treplace mytable 4 dm www.google.com url page1 pv 10 uv 2  
+	treplace mytable 4 domain www.google.com url page1 pv 10 uv 2  
 	
 #### TUpdate tablename numkvs key value [key value …] where condition [[and|or] condtion ...]
 Update a table with conditions. 'condition' is a compare expression.
@@ -43,7 +43,7 @@ Only 6 compare operators(=|<=|>=|!=|>|<) supported
 	domain>www.google.com
 	domain!=www.google.com
 ##### Examples
-	tupdate mytable 1 pv 2 where url=page4 and dm=www.google.com
+	tupdate mytable 1 pv 2 where url=page4 and domain=www.google.com
 	
   
 #### TDel tablename [where condition [[and|or] condtion …]]
@@ -59,7 +59,7 @@ Retrive all key and column values from a table.
 ##### Examples
 	tgetall mytable  
 	
-#### TGet tablename numnames name [name …] [ORDERBY pattern] [LIMIT offset count] [ASC|DESC] [ALPHA] [AGGREGATE SUM|MIN|MAX|COUNT|AVG] [WHERE condition [[AND|OR] condtion …]]
+#### TGet tablename numnames name [name …] [ORDERBY pattern] [LIMIT offset count] [ASC|DESC] [ALPHA] [AGGREGATE SUM|MIN|MAX|COUNT|AVG] [WHERE condition [AND|OR condtion …]]
 Return key/column values from a table.
 
 ##### Examples
