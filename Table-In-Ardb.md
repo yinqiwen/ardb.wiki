@@ -21,24 +21,16 @@ or more SQL like:
 #### TInsert tablename key=value[,key=value …] 
 Insert keys and column values into a table.
 ##### Examples
-<<<<<<< HEAD
 	tinsert mytable 4 dm www.google.com url page1 pv 10 uv 2
 	tinsert mytable dm=www.google.com,url=page1,pv=10,uv=2  
-=======
-	tinsert mytable 4 domain www.google.com url page1 pv 10 uv 2 
->>>>>>> d20a0689790c71ea870e4fb3efcc88e5f9150bc3
  
 #### TReplace tablename numkvs key value [key value …]
 or more SQL like:
 #### TReplace tablename key=value[,key=value …] 
 Replace keys and column values into a table.
 ##### Examples
-<<<<<<< HEAD
 	treplace mytable 4 dm www.google.com url page1 pv 10 uv 3
 	treplace mytable dm=www.google.com,url=page1,pv=10,uv=3  
-=======
-	treplace mytable 4 domain www.google.com url page1 pv 10 uv 2  
->>>>>>> d20a0689790c71ea870e4fb3efcc88e5f9150bc3
 	
 #### TUpdate tablename numkvs key value [key value …] where condition [[and|or] condtion ...]
 or more SQL like:
@@ -58,12 +50,8 @@ Only 6 compare operators(=|<=|>=|!=|>|<) supported
 	domain>www.google.com
 	domain!=www.google.com
 ##### Examples
-<<<<<<< HEAD
 	tupdate mytable 1 pv 2 where url=page4 and dm=www.google.com
 	tupdate mytable pv=2,uv=1 where url=page4 and dm=www.google.com
-=======
-	tupdate mytable 1 pv 2 where url=page4 and domain=www.google.com
->>>>>>> d20a0689790c71ea870e4fb3efcc88e5f9150bc3
 	
   
 #### TDel tablename [where condition [[and|or] condtion …]]
@@ -79,13 +67,9 @@ Retrive all key and column values from a table.
 ##### Examples
 	tgetall mytable  
 	
-<<<<<<< HEAD
 #### TGet tablename numnames name [name …] [ORDERBY pattern] [LIMIT offset count] [ASC|DESC] [ALPHA] [AGGREGATE SUM|MIN|MAX|COUNT|AVG] [WHERE condition [[AND|OR] condtion …]]
 or more SQL like:
 #### TGet tablename name[,name …] [ORDERBY pattern] [LIMIT offset count] [ASC|DESC] [ALPHA] [AGGREGATE SUM|MIN|MAX|COUNT|AVG] [WHERE condition [[AND|OR] condtion …]] 
-=======
-#### TGet tablename numnames name [name …] [ORDERBY pattern] [LIMIT offset count] [ASC|DESC] [ALPHA] [AGGREGATE SUM|MIN|MAX|COUNT|AVG] [WHERE condition [AND|OR condtion …]]
->>>>>>> d20a0689790c71ea870e4fb3efcc88e5f9150bc3
 Return key/column values from a table.
 
 ##### Examples
@@ -102,3 +86,4 @@ Create table index for common column(not keys). It would improve 'tget/tupdate' 
 	//'tget' performance would be improved after 'tcreateindex'
 	tget mytable 1 pv where pv=10    
 	
+
