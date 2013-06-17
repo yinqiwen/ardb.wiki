@@ -41,7 +41,7 @@ Condition := KEY CMP_OPERATOR VALUE
 
 Note: Only key defined in 'TCreate' can be used as KEY.
 
-Only 6 compare operators(=|<=|>=|!=|>|<) supported 
+Only 6 compare operators(=, <=, >=, !=, >, <) supported 
 
 	domain=www.google.com
 	domian<=www.google.com
