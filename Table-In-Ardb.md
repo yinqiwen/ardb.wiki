@@ -32,9 +32,9 @@ Replace keys and column values into a table.
 	treplace mytable 4 dm www.google.com url page1 pv 10 uv 3
 	treplace mytable dm=www.google.com,url=page1,pv=10,uv=3  
 	
-#### TUpdate tablename numkvs key value [key value …] where condition [[and|or] condtion ...]
+#### TUpdate tablename numkvs key value [key value …] where condition [and|or condtion ...]
 or more SQL like:
-#### TUpdate tablename key=value[,key=value …] where condition [[and|or] condtion ...] 
+#### TUpdate tablename key=value[,key=value …] where condition [and|or condtion ...] 
 Update a table with conditions. 'condition' is a compare expression.
 ##### Condition
 Condition := KEY CMP_OPERATOR VALUE
@@ -54,7 +54,7 @@ Only 6 compare operators(=|<=|>=|!=|>|<) supported
 	tupdate mytable pv=2,uv=1 where url=page4 and dm=www.google.com
 	
   
-#### TDel tablename [where condition [[and|or] condtion …]]
+#### TDel tablename [where condition [and|or condtion …]]
 Delete from a table with conditions. 'condition' is a compare expression.
 
 ##### Examples
@@ -67,9 +67,9 @@ Retrive all key and column values from a table.
 ##### Examples
 	tgetall mytable  
 	
-#### TGet tablename numnames name [name …] [ORDERBY pattern] [LIMIT offset count] [ASC|DESC] [ALPHA] [AGGREGATE SUM|MIN|MAX|COUNT|AVG] [WHERE condition [[AND|OR] condtion …]]
+#### TGet tablename numnames name [name …] [ORDERBY pattern] [LIMIT offset count] [ASC|DESC] [ALPHA] [AGGREGATE SUM|MIN|MAX|COUNT|AVG] [WHERE condition [AND|OR condtion …]]
 or more SQL like:
-#### TGet tablename name[,name …] [ORDERBY pattern] [LIMIT offset count] [ASC|DESC] [ALPHA] [AGGREGATE SUM|MIN|MAX|COUNT|AVG] [WHERE condition [[AND|OR] condtion …]] 
+#### TGet tablename name[,name …] [ORDERBY pattern] [LIMIT offset count] [ASC|DESC] [ALPHA] [AGGREGATE SUM|MIN|MAX|COUNT|AVG] [WHERE condition [AND|OR condtion …]] 
 Return key/column values from a table.
 
 ##### Examples
