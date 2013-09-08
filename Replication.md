@@ -6,7 +6,7 @@ Since redis 2.8 has new feature about 'partial replication', it's a little diffe
 Ardb's replication design is based on redis 2.8 replication design, and have some changes to make it more reliable. Refer redis's replication topic for more details. The following would talking about the changes in ardb.
 [http://redis.io/topics/replication](http://redis.io/topics/replication "Redis Replication")
 
-1. The inner baklog buffer for master is mapping from a disk file(use mmap). And  the replication states(offsets, size, ...) are also mapping from a disk file. It master is restarted, is would resumed from last state.
+1. The inner baklog buffer for master is mapping from a disk file(use mmap). And  the replication states(offsets, size, ...) are also mapping from a disk file. If master is restarted, master would resumed from last state.
 2. Slave's replication states are also mapping from disk file.
 3. Master/Slave replication states are persisted periodically.
 4. Master would dump redis's rdb format file for redis slaves.
