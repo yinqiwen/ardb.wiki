@@ -61,12 +61,11 @@ Ardb already implemented most Redis commands. For some reason, some commands can
   - Syntax： SRANGE/SREVRANGE key [limit num] [from start]
   - Return value: Bulk reply: the elements in set
   - Example
-  
-  		redis> smembers myset
+redis> smembers myset
   		1) "a"
-        2) "b"
-        3) "c"
-        redis> srange myset limit 2 from a
+                2) "b"
+                3) "c"
+                redis> srange myset limit 2 from a
   		1) "b"
         2) "c"
         redis> srevrange myset limit 2 from c
