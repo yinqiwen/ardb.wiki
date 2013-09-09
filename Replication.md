@@ -31,7 +31,7 @@ Ardb's replication design is based on redis 2.8 replication design, and have som
 * Master:Redis 2.8 Slave:Ardb
   - Refer 'Master:Ardb Slave:Redis 2.8'
 * Master:Ardb Slave:Ardb
-  - Slave send 'psync2 <runid> offset' to master. (It master received 'psync2', the master treat slave as Ardb slave).
-  - If the runid is unmated current master or the offset is invalid, master would send 'FULLRESYNC <runid> offset' to slave, or other wise master just send '+Continue' to slave.
+  - Slave send 'psync2 <runid> offset' to master. (If master received 'psync2', then the slave MUST be ardb instance.).
+  - If the runid unmatch current master or the offset is invalid, master would send 'FULLRESYNC <runid> offset' to slave, or other wise master just send '+Continue' to slave.
   - If Master send '+Continue', then send cached data from offset in 'psync2'.
   - If Master send 'FULLRESYNC <runid> offset', it would iterate storage-engine and send raw key-value data to slave.
