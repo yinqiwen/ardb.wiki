@@ -90,7 +90,6 @@ Ardb already implemented most Redis commands. For some reason, some commands can
   		OK 
 ##### \_\_SET\_\_/\_\_DEL\_\_ - Only used in replication between ardb, can not used at client.
 ##### PSYNC2  -  Only used in replication between ardb, can not used at client.
-##### Table commands - Refer [Table In Ardb](wiki/Table-In-Ardb)
 
 
 # Redefined Commands
