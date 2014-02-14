@@ -5,7 +5,6 @@ Ardb already implemented most Redis commands. For some reason, some commands can
 * DUMP - would be implemented in future version
 * MIGRATE - would be implemented in future version
 * OBJECT - would be implemented in future version
-* RANDOMKEY  - **It's too expensive to locate a random key in a tree-like structure**
 * RESTORE    - would be implemented in future version
 * BLPOP/BRPOP - would be implemented in future version
 * SRANDMEMBER - **It's too expensive to locate a random key in a tree-like structure**
@@ -133,18 +132,16 @@ Ardb already implemented most Redis commands. For some reason, some commands can
 
 # Redefined Commands
 ##### KEYS - Can match keys from specified start key with limit.
-  * Syntax： KEYS pattern [LIMIT num] [FROM type start]
-  * Return value: Multi-bulk reply: list of keys matching pattern, if last element is an array element, which would contain two element: first is the last key's type, second is the last key.
+  * Syntax： KEYS pattern [LIMIT num] [FROM start]
+  * Return value: Multi-bulk reply: list of keys matching pattern
   * Example
   
-                redis> keys *  from string key:000000105225 limit 5 
+                redis> keys * from key:000000105225 limit 5 
                 1) "key:000000105226"
                 2) "key:000000105227"
                 3) "key:000000105228"
                 4) "key:000000105229"
                 5) "key:000000105230"
-                6) 1) "string"
-                   2) "key:000000105230" 
 ##### ZADD - Can limit max zsst size, it would pop min elements in zset if the size exceed specified maxsize limit. 
   * Syntax： ZADD key score member [score member ...] [LIMIT maxsize]
   * Return value: Integer reply or Multi-bulk reply. It max size limit specified, would return poped elements value
