@@ -56,43 +56,6 @@ Ardb already implemented most Redis commands. For some reason, some commands can
   
   		redis> BITOPCOUNT AND  key1 key2
   		(integer) 20
-##### Srange/SRevRange - Used to return elements of the set stored at key.
-  * Syntax： SRANGE/SREVRANGE key [limit num] [from start]
-  * Return value: Bulk reply: the elements in set
-  * Example
-  
-                redis> smembers myset
-                1) "a"
-                2) "b"
-                3) "c"
-                redis> srange myset limit 2 from a
-                1) "b"
-                2) "c"
-                redis> srevrange myset limit 2 from c
-                1) "b"
-                2) "a"
-##### HRange/HRevRange - Used to return elements of the hash stored at key.
-  * Syntax： HRange/HRevRange key [limit num] [from start]
-  * Return value: Bulk reply: the elements in hash
-  * Example
-  
-                redis> hgetall myhash
-                1) "f1"
-                2) "0"
-                3) "f2"
-                4) "10"
-                5) "f3"
-                6) "11"
-                7) "f4"
-                8) "10"
-                9) "f5"
-                10) "10"
-                redis> hrange myhash limit 1
-                1) "f1"
-                2) "0"
-                redis> hrange myhash limit 1 from f3
-                1) "f4"
-                2) "10"
 ##### KeysCount - Can count matched keys number for specified pattern.
   * Syntax： KeysCount pattern 
   * Return value: Integer reply:The number of matched keys.
