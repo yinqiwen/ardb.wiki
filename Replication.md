@@ -1,5 +1,9 @@
 Ardb replication is compatible with redis 2.6/2.8, so Ardb instance can be configured as a slave of a Redis instance and vice versa. 
 
+To disable Ardb replication set the following in ardb.conf
+1. set repo-backlog-size to zero
+2. do not enable slaveof parameter 
+
 Since redis 2.8 has new feature about 'partial replication', it's a little difference when ardb talking with Redis 2.6/2.8.  The following would discuss the inner details about replication in ardb. 
 
 # How it works
