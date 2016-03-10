@@ -1,5 +1,5 @@
 # Overview
-Ardb already implemented most Redis commands. For some reason, some commands can not be implemented now, and a few new commands introduced in ardb. There are also some commands that have different syntax & semantics in Ardb. The floowing would list all changes in ardb.
+Ardb already implements most Redis commands. For some reasons, some commands can not be implemented now, and a few new commands are introduced in ardb. There are also some commands that have different syntax & semantics in Ardb. The following would list all changes in ardb.
 
 # Unsupported commands(Compared with Redis 2.8.9)
 * DUMP - would be implemented in future version
