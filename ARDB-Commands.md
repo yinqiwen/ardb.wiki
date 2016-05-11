@@ -14,38 +14,48 @@ Some commands like 'dbsize' can NOT be impelemented with local kv storage engine
 ##### DBSIZE
    * Return the estimate k/v pair number in storage engine. 
    * The value could be -1 which means it no idea how many keys stored. 
+
 ##### INFO
-   * Ardb would have some different output content.
-##### RandomKey/SPop/SRandMember
-   * There is no any random operation in ardb, it would do read/write on same value every time.
-##### Set/Set2/MSet/MSet2/MSetNX/MSetNX2
-   * Set/MSet/MSetNX only work incompatible mode if 'redis-compatible-mode' set to 'no'
+   * Ardb would have some different output content.  
+
+##### RandomKey/SPop/SRandMember   
+   * There is no any random operation in ardb, it would do read/write on same value every time. 
+  
+##### Set/Set2/MSet/MSet2/MSetNX/MSetNX2  
+   * Set/MSet/MSetNX only work incompatible mode if 'redis-compatible-mode' set to 'no'  
    * Set2/MSet2/MSetNX2 is executed in incompatible mode.   
    * Return OK status in incompatible mode.    
-##### Incr/Incr2/Incrby/Incrby2/IncrByFloat/IncrByFloat/Append/Append2
+
+##### Incr/Incr2/Incrby/Incrby2/IncrByFloat/IncrByFloat/Append/Append2  
    * Redis standard commands work incompatible mode if the storage engine support merge operation and config 'redis-compatible-mode' set to 'no'.
    * Ardb extend commands work incompatible mode if the storage engine support merge operation.
    * Return OK status in incompatible mode.   
+
 ##### Decr/Decr2/Decrby/SetNX/SetNX2/SetRange/SetRange2/SetBit/SetBit2
    * Redis standard commands work incompatible mode if the storage engine support merge operation and config 'redis-compatible-mode' set to 'no'.
    * Ardb extend commands work incompatible mode if the storage engine support merge operation.
    * Return OK status in incompatible mode.   
+
 ##### HSet/HSet2/HSetNX/HSetNX2/HMSet/HMSet2/HDel/HDel2
    * HSet/HSetNX/HMSet only work incompatible mode if 'redis-compatible-mode' set to 'no'
    * HSet2/HSetNX2/HMSet2 alway work in incompatible mode.    
    * Return OK status in incompatible mode.   
+
 ##### HIncrBy/HIncrBy2/HIncrByFloat/HIncrByFloat2
    * Redis standard commands work incompatible mode if the storage engine support merge operation and config 'redis-compatible-mode' set to 'no'.
    * Ardb extend commands work incompatible mode if the storage engine support merge operation.
    * Return OK status in incompatible mode. 
+
 ##### SAdd/SAdd2/SRem/SRem2
    * SAdd/SRem only work incompatible mode if 'redis-compatible-mode' set to 'no'
    * SAdd2/SRem2 alway work in incompatible mode.    
-   * Return OK status in incompatible mode.   
+   * Return OK status in incompatible mode.  
+ 
 ##### PFAdd/PFAdd2
    * PFAdd/SRem/HMSet only work incompatible mode if 'redis-compatible-mode' set to 'no'
    * PFAdd2/SRem2/HMSet2 alway work in incompatible mode.    
    * Return OK status in incompatible mode.   
+
 ##### Expire/ExpireAt/PExpire/PExpireAt
    * Redis standard commands work incompatible mode if the storage engine support merge operation and config 'redis-compatible-mode' set to 'no'.
    * Ardb extend commands work incompatible mode if the storage engine support merge operation.
