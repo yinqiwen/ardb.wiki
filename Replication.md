@@ -10,7 +10,7 @@ Since redis 2.8 has new feature about 'partial replication', it's a little diffe
 Ardb's replication design is based on redis 2.8 replication design, and have some changes to make it more reliable. Refer redis's replication topic for more details. The following would talking about the changes in ardb.
 [http://redis.io/topics/replication](http://redis.io/topics/replication "Redis Replication")
 
-1. The inner backlog buffer is mapping from a disk file(use 'mmap'). And the replication states(offsets, size, ...) are also mapping from a disk file. If master is restarted, master would resumed from last state.
+1. The inner backlog buffer is mapping from a disk file. And the replication states(offsets, size, ...) are also mapping from a disk file. If master is restarted, master would resumed from last state.
 2. Master/Slave replication states are persisted periodically.
 3. Master would dump redis's rdb format file for redis slaves, dump ardb's format file for ardb slaves.
 
@@ -32,7 +32,7 @@ Ardb's replication design is based on redis 2.8 replication design, and have som
 * Master:Redis 2.8 Slave:Ardb
   - Refer 'Master:Ardb Slave:Redis 2.8'
 * Master:Ardb Slave:Ardb
-  - Slave send `apsync <runid> offset cksm` to master. (If master received 'apsync', then the slave MUST be ardb instance.).
+  - Slave send `psync <runid> offset cksm` to master. (If master received 'psync' with 3 arguments, then the slave MUST be ardb instance.).
   - If the runid unmatch current master or the offset is invalid or checksum is unmatched, master would send `FULLRESYNC <runid> offset cksm` to slave, or other wise master just send '+Continue' to slave.
   - If Master send '+Continue', then send cached data from offset in 'apsync'.
   - If Master send 'FULLRESYNC <runid> offset cksm', it would iterate storage-engine and dump data to a file to send slave.

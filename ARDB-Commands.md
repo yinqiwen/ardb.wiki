@@ -1,19 +1,57 @@
 # Overview
-Ardb already implements most Redis commands. For some reasons, some commands can not be implemented now, and a few new commands are introduced in ardb. There are also some commands that have different syntax & semantics in Ardb. The following would list all changes in ardb.
+Ardb implements most Redis commands. For some reasons, some commands can not be implemented now, and a few new commands are introduced in ardb. There are also some commands that have different syntax & semantics in Ardb. The following would list all changes in ardb and differences between ardb/redis, the redis commands which not listed have same syntax & semantics in Ardb.  
 
 # Unsupported commands(Compared with Redis 2.8.9)
-* DUMP - would be implemented in future version
-* MIGRATE - would be implemented in future version
 * OBJECT - would be implemented in future version
-* RESTORE - would be implemented in future version
-* CONFIG RESETSTAT - would be implemented in future version
 * DEBUG - would be implemented in future version
 * MONITOR - would be implemented in future version
 * PUBSUB - would be implemented in future version
-* BITPOS - would be implemented in future version
+
+# Incompatible Commands 
+Some write commands could get higher performance if we change the return value, like 'set/incr/append', so we provide 'redis-compatible-mode' in ardb.conf, which indicate that the server should follow the reply format with redis. The default value of 'redis-compatible-mode' is 'no'.   
+Some commands like 'dbsize' can NOT be impelemented with local kv storage engine, for such commands, the return value have different meanings in redis and ardb.
+
+##### DBSIZE
+   * Return the estimate k/v pair number in storage engine. 
+   * The value could be -1 which means it no idea how many keys stored. 
+##### INFO
+   * Ardb would have some different output content.
+##### RandomKey/SPop/SRandMember
+   * There is no any random operation in ardb, it would do read/write on same value every time.
+##### Set/Set2/MSet/MSet2/MSetNX/MSetNX2
+   * Set/MSet/MSetNX only work incompatible mode if 'redis-compatible-mode' set to 'no'
+   * Set2/MSet2/MSetNX2 is executed in incompatible mode.   
+   * Return OK status in incompatible mode.    
+##### Incr/Incr2/Incrby/Incrby2/IncrByFloat/IncrByFloat/Append/Append2
+   * Redis standard commands work incompatible mode if the storage engine support merge operation and config 'redis-compatible-mode' set to 'no'.
+   * Ardb extend commands work incompatible mode if the storage engine support merge operation.
+   * Return OK status in incompatible mode.   
+##### Decr/Decr2/Decrby/SetNX/SetNX2/SetRange/SetRange2/SetBit/SetBit2
+   * Redis standard commands work incompatible mode if the storage engine support merge operation and config 'redis-compatible-mode' set to 'no'.
+   * Ardb extend commands work incompatible mode if the storage engine support merge operation.
+   * Return OK status in incompatible mode.   
+##### HSet/HSet2/HSetNX/HSetNX2/HMSet/HMSet2/HDel/HDel2
+   * HSet/HSetNX/HMSet only work incompatible mode if 'redis-compatible-mode' set to 'no'
+   * HSet2/HSetNX2/HMSet2 alway work in incompatible mode.    
+   * Return OK status in incompatible mode.   
+##### HIncrBy/HIncrBy2/HIncrByFloat/HIncrByFloat2
+   * Redis standard commands work incompatible mode if the storage engine support merge operation and config 'redis-compatible-mode' set to 'no'.
+   * Ardb extend commands work incompatible mode if the storage engine support merge operation.
+   * Return OK status in incompatible mode. 
+##### SAdd/SAdd2/SRem/SRem2
+   * SAdd/SRem only work incompatible mode if 'redis-compatible-mode' set to 'no'
+   * SAdd2/SRem2 alway work in incompatible mode.    
+   * Return OK status in incompatible mode.   
+##### PFAdd/PFAdd2
+   * PFAdd/SRem/HMSet only work incompatible mode if 'redis-compatible-mode' set to 'no'
+   * PFAdd2/SRem2/HMSet2 alway work in incompatible mode.    
+   * Return OK status in incompatible mode.   
+##### Expire/ExpireAt/PExpire/PExpireAt
+   * Redis standard commands work incompatible mode if the storage engine support merge operation and config 'redis-compatible-mode' set to 'no'.
+   * Ardb extend commands work incompatible mode if the storage engine support merge operation.
+   * Return OK status in incompatible mode. 
 
 # New Commands
-
 ##### SUnionCount － Used to count the unsion result number for sets.
   * Syntax： SUNIONCOUNT key [key ...]
   * Return value: Integer reply: the size of the result set, or 0 if key does not exist.
@@ -66,65 +104,25 @@ Ardb already implements most Redis commands. For some reasons, some commands can
   		redis> COMAPCTALL
   		OK   		
 ##### Import - Use to import data from backup data file, it no path specified, use <ARDB_BACKUP_DIR>/dump.ardb as the import data file
-  * Syntax： IMPORT [DUMP file path]
+  * Syntax： IMPORT FilePath
+  * Return value: Status code reply
+  * Example
+
+  		redis> import /tmp/data/dump.ardb
+  		OK 
+##### MigrateDB - Use to migrate data in current db to other server, only works with remote ardb instance.
+  * Syntax： MigrateDB host port timeout
   * Return value: Status code reply
   * Example
   
-  		redis> import
+  		redis> migratedb 127.0.0.1 16379 0
   		OK 
-  		redis> import /tmp/data/dump.ardb
+
+##### Save2/BGSave2 - Use to dump a snapshot file with ardb's own format.
+  * Syntax: Save2
+  * Syntax: BGSave2
+  * Return value: Status code reply
+  * Example
+  
+  		redis>save2
   		OK 
-##### GeoAdd  - Add one pair of coordinates to a sorted set as spatial index data
-  * Syntax： GeoAdd WGS84|MERCATOR x y value [x y value]
-  * Return value: Integer reply:The num added in sorted set.
-  * Example
-  
-  		redis> GeoAdd allpoi WGS84 77.1 45.2  point0
-  		(integer) 1 
-##### GeoSearch - Return nearby values by given location and radius
-  * Syntax： 
-       
-
-         GEOSEARCH key MERCATOR|WGS84 x y  <GeoSearchOptions> 
-         GEOSEARCH key MEMBER m            <GeoSearchOptions>
-         <GeoSearchOptions> = [IN N m0 m1 ..] RADIUS r
-                             [ASC|DESC] [WITHCOORDINATES] [WITHDISTANCES]
-                             [GET pattern [GET pattern ...]]
-                             [INCLUDE key_pattern value_pattern [INCLUDE key_pattern value_pattern ...]]
-                             [EXCLUDE key_pattern value_pattern [EXCLUDE key_pattern value_pattern ...]]
-                             [LIMIT offset count]
-         For 'GET pattern' in GEOSEARCH, it's processed the same as 'sort' command (Use same C++ function).
-         For 'INCLUDE/EXCLUDE key_pattern value_pattern' in GEOSEARCH, the 'key_pattern' is processed like 'pattern' in 'GET pattern', and the 'value_pattern' is a regular expression which match the real value returns by 'key_pattern'.
-  * Return value: Array reply, list of elements in the specified range (and optional values).
-  * Example
-  
-                redis> GeoSearch allpoi WGS84 77.1 45.2 radius 1000 WITHDISTANCES GET poi:*->name
-                1) "location0"
-                2) "98.608385546"
-                3) "name0"
-                4) "location1"
-                5) "94.216516598"
-                7) "name1"
-
-# Redefined Commands
-##### KEYS - Can match keys from specified start key with limit.
-  * Syntax： KEYS pattern [LIMIT num] [FROM start]
-  * Return value: Multi-bulk reply: list of keys matching pattern
-  * Example
-  
-                redis> keys * from key:000000105225 limit 5 
-                1) "key:000000105226"
-                2) "key:000000105227"
-                3) "key:000000105228"
-                4) "key:000000105229"
-                5) "key:000000105230"
-        
- ##### SAVE/BGSAVE
-   * SAVE/BGSAVE  dump a backup data file at <ARDB_BACKUP_DIR>
-   * The dump file has different data format from redis dump file.
-
- ##### DBSIZE
-   * Return the disk space usage of the data dir
-
-
-  

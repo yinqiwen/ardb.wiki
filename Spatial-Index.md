@@ -59,6 +59,8 @@ First of all, We should estimate the geohash encoding bits by raius value first.
 
 ### Extended Commands ###
 ----------
+#### Deprecated in 0.9
+v0.9 use redis's command(georadius) instead.
 
 #### GeoAdd ####
 Syntax: **GEOADD key longitude latitude value**  
