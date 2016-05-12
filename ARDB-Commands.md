@@ -11,6 +11,9 @@ Ardb implements most Redis commands. For some reasons, some commands can not be 
 Some write commands could get higher performance if we change the return value, like 'set/incr/append', so we provide 'redis-compatible-mode' in ardb.conf, which indicate that the server should follow the reply format with redis. The default value of 'redis-compatible-mode' is 'no'.   
 Some commands like 'dbsize' can NOT be impelemented with local kv storage engine, for such commands, the return value have different meanings in redis and ardb.
 
+##### Select
+   * The db id argument can be any string not just integer. 
+
 ##### DBSIZE
    * Return the estimate k/v pair number in storage engine. 
    * The value could be -1 which means it no idea how many keys stored. 
