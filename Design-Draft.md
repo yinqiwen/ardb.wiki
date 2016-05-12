@@ -7,7 +7,9 @@ General key format is `<namespace> <key> <type> <element...>`, while general val
     Hash        [<namespace>]  <key> KEY_META                                   KEY_HASH <MetaObject>
                 [<namespace>]  <key> KEY_HASH_FIELD <field>                     KEY_HASH_FIELD <field-value>
     Set         [<namespace>]  <key> KEY_META                                   KEY_SET <MetaObject>
-    List        [<namespace>]  <key> KEY_SET_MEMBER <member>                    KEY_SET_MEMBER
+                [<namespace>]  <key> KEY_SET_MEMBER <member>                    KEY_SET_MEMBER
+    List        [<namespace>]  <key> KEY_META                                   KEY_LIST <MetaObject>
+                [<namespace>]  <key> KEY_LIST_ELEMENT <index>                   KEY_LIST_ELEMENT <element-value>
     Sorted Set  [<namespace>]  <key> KEY_META                                   KEY_ZSET <MetaObject>
                 [<namespace>]  <key> KEY_ZSET_SCORE <member>                    KEY_ZSET_SCORE <score>
                 [<namespace>]  <key> KEY_ZSET_SORT <score> <member>             KEY_ZSET_SORT
