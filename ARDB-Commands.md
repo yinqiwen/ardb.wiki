@@ -4,8 +4,6 @@ Ardb implements most Redis commands. For some reasons, some commands can not be 
 # Unsupported commands(Compared with Redis 2.8.9)
 * OBJECT - would be implemented in future version
 * DEBUG - would be implemented in future version
-* MONITOR - would be implemented in future version
-* PUBSUB - would be implemented in future version
 
 # Incompatible Commands 
 Some write commands could get higher performance if we change the return value, like 'set/incr/append', so we provide 'redis-compatible-mode' in ardb.conf, which indicate that the server should follow the reply format with redis. The default value of 'redis-compatible-mode' is 'no'.   
