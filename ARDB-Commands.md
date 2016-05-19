@@ -124,11 +124,11 @@ Some commands like 'dbsize' can NOT be impelemented with local kv storage engine
   		redis> import /tmp/data/dump.ardb
   		OK 
 ##### MigrateDB - Use to migrate data in current db to other server, only works with remote ardb instance.
-  * Syntax： MigrateDB host port timeout
+  * Syntax： MigrateDB host port destination-db timeout
   * Return value: Status code reply
   * Example
   
-  		redis> migratedb 127.0.0.1 16379 0
+  		redis> migratedb 127.0.0.1 16379 1 0
   		OK 
 
 ##### Save2/BGSave2 - Use to dump a snapshot file with ardb's own format.
