@@ -1,9 +1,16 @@
 # Overview
 Ardb implements most Redis commands. For some reasons, some commands can not be implemented now, and a few new commands are introduced in ardb. There are also some commands that have different syntax & semantics in Ardb. The following would list all changes in ardb and differences between ardb/redis, the redis commands which not listed have same syntax & semantics in Ardb.  
 
-# Unsupported commands(Compared with Redis 2.8.9)
+# Unsupported commands(Compared with Redis 3.2.0)
 * OBJECT - would be implemented in future version
 * DEBUG - would be implemented in future version
+* BITFIELD - would be implemented in future version
+* COMMAND - would be implemented in future version
+* BGREWRITEAOF - Discard
+* CLUSTER - would be implemented in future version
+* READONLY - would be implemented in future version
+* ROLE - would be implemented in future version
+* WAIT - would be implemented in future version
 
 # Incompatible Commands 
 Some write commands could get higher performance if we change the return value, like 'set/incr/append', so we provide 'redis-compatible-mode' in ardb.conf, which indicate that the server should follow the reply format with redis. The default value of 'redis-compatible-mode' is 'no'.   
