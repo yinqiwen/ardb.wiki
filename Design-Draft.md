@@ -18,7 +18,7 @@ General key format is `<namespace> <key> <type> <element...>`, while general val
 
 
 # Comparator
-For general key format`<namespace> <type> <key> <element...>`, the comparator would compare namespace first, then ke key, then type, then the key elemetns.
+For general key format`<namespace> <key> <type> <element...>`, the comparator would compare namespace first, then the key, then type, then the key elemetns.
 
 # Expire
 - TTL value is always stored in `MetaObject` for any meta key.
