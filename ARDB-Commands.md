@@ -13,24 +13,24 @@ Ardb implements most Redis commands. For some reasons, some commands can not be 
 * WAIT - would be implemented in future version
 
 # Incompatible Commands 
-Some write commands could get higher performance if we change the return value, like 'set/incr/append', so we provide 'redis-compatible-mode' in ardb.conf, which indicate that the server should follow the reply format with redis. The default value of 'redis-compatible-mode' is 'no'.   
-Some commands like 'dbsize' can NOT be impelemented with local kv storage engine, for such commands, the return value have different meanings in redis and ardb.
+Some write commands could get higher performance if we change the return value, like 'set/incr/append', so we provide 'redis-compatible-mode' in ardb.conf, which indicate that the server should follow the reply format with redis or not. The default value of 'redis-compatible-mode' is 'no'.   
+Some commands like 'dbsize' can NOT be implemented with local kv storage engine, for such commands, the return value have different meanings in redis and ardb.
 
 ##### Select
    * The db id argument can be any string not just integer. 
 
 ##### DBSIZE
    * Return the estimate k/v pair number in storage engine. 
-   * The value could be -1 which means it no idea how many keys stored. 
+   * The value could be -1 which means server have no idea how many keys stored. 
 
 ##### INFO
    * Ardb would have some different output content.  
 
 ##### Save [redis|ardb|backup]
-   * Save command has an argument to indicate the save snapshot format, default format is redis rdb.
+   * Save command has an argument to indicate the snapshot file format to save, default format is redis rdb.
 
 ##### BGSave [redis|ardb|backup]
-   * BGSave command has an argument to indicate the save snapshot format, default format is redis rdb.
+   * BGSave command has an argument to indicate the snapshot file format to save, default format is redis rdb.
 
 ##### RandomKey/SPop/SRandMember   
    * There is no any random operation in ardb, it would do read/write on same value every time. 
