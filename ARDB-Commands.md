@@ -26,6 +26,12 @@ Some commands like 'dbsize' can NOT be impelemented with local kv storage engine
 ##### INFO
    * Ardb would have some different output content.  
 
+##### Save [redis|ardb|backup]
+   * Save command has an argument to indicate the save snapshot format, default format is redis rdb.
+
+##### BGSave [redis|ardb|backup]
+   * BGSave command has an argument to indicate the save snapshot format, default format is redis rdb.
+
 ##### RandomKey/SPop/SRandMember   
    * There is no any random operation in ardb, it would do read/write on same value every time. 
   
@@ -136,11 +142,3 @@ Some commands like 'dbsize' can NOT be impelemented with local kv storage engine
   		redis> migratedb 127.0.0.1 16379 1 0
   		OK 
 
-##### Save2/BGSave2 - Use to dump a snapshot file with ardb's own format.
-  * Syntax: Save2
-  * Syntax: BGSave2
-  * Return value: Status code reply
-  * Example
-  
-  		redis>save2
-  		OK 
