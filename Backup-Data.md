@@ -7,8 +7,8 @@ Ardb uses standard Redis command SAVE/BGSAVE to backup data store, and use exten
 * SAVE [redis|ardb|backup]
  
     SAVE would block the current thread until all data backuped. The backup data would be saved in a file located in 'backup-dir' configured in ardb.conf.   
-    The format argument indicates that snapshot type saved.  'redis' format is redis's rdb format, 'ardb' format is ardb's own format which is storage engine independent, while 'backup' format depends on the storage engine backend, currently only RocksDB could save 'backup' format.    
-    And about the performance, 'redis' is always slowest, 'ardb' is a little faster, while 'backup' is much faster that the others.  
+    The format argument indicates that snapshot type saved.  `redis` format is redis's rdb format, `ardb` format is ardb's own format which is storage engine independent, while 'backup' format depends on the storage engine backend, currently only RocksDB could save `backup` format.    
+    And about the performance, `redis` is always slowest, `ardb` is a little faster, while 'backup' is much faster that the others.  
 
                127.0.0.1:36379> keyscount *          
                (integer) 128410113             
