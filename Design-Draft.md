@@ -12,7 +12,11 @@ General key format is `<namespace> <key> <type> <element...>`, while general val
                 [<namespace>]  <key> KEY_LIST_ELEMENT <index>                   KEY_LIST_ELEMENT <element-value>
     Sorted Set  [<namespace>]  <key> KEY_META                                   KEY_ZSET <MetaObject>
                 [<namespace>]  <key> KEY_ZSET_SCORE <member>                    KEY_ZSET_SCORE <score>
-                [<namespace>]  <key> KEY_ZSET_SORT <score> <member>             KEY_ZSET_SORT
+                [<namespace>]  <key> KEY_ZSET_SORT <score> <member>             KEY_ZSET_SORT 
+    Stream      [<namespace>]  <key> KEY_META                                   KEY_STREAM <MetaObject>
+                [<namespace>]  <key> KEY_STREAM_ELEMENT <stream_id>             KEY_STREAM_ELEMENT <element-value>
+                [<namespace>]  <key> KEY_STREAM_PEL <group> <empty>(first)      KEY_STREAM_PEL <stream_id> 
+                [<namespace>]  <key> KEY_STREAM_PEL <group> <stream_id>         KEY_STREAM_PEL <consumer> <deliver_count> <deliver_time>
 
 
 
