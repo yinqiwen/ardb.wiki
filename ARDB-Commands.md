@@ -1,6 +1,201 @@
 # Overview
 Ardb implements most Redis commands. For some reasons, some commands can not be implemented now, and a few new commands are introduced in ardb. There are also some commands that have different syntax & semantics in Ardb. The following would list all changes in ardb and differences between ardb/redis, the redis commands which not listed have same syntax & semantics in Ardb.  
 
+# Supported Commands
+## Connection
+* AUTH
+* ECHO
+* PING
+* QUIT
+* SELECT
+## String
+* APPEND
+* BITCOUNT
+* BITOP
+* BITPOS
+* DECR
+* DECRBY
+* GET
+* GETBIT
+* GETRANGE
+* GETSET
+* INCR
+* INCRBY
+* INCRBTFLOAT
+* MGET
+* MSET
+* MSETNX
+* PSETEX
+* SET
+* SETBIT
+* SETEX
+* SETNX
+* SETRANGE
+* STRLEN
+## Hash
+* HDEL
+* HEXISTS
+* HGET
+* HGETALL
+* HINCRBY
+* HINCRBYFLOAT
+* HKEYS
+* HLEN
+* HMGET
+* HMSET
+* HSCAN
+* HSET
+* HSETNX
+* HSTRLEN
+* HVALS
+## List
+* BLPOP
+* BRPOP
+* BRPOPLPUSH
+* LINDEX
+* LINSERT
+* LLEN
+* LPOP
+* LPUSH
+* LPUSHX
+* LRANGE
+* LREM
+* LSET
+* LTRIM
+* RPOP
+* RPOPLPUSH
+* RPUSH
+* RPUSHX
+## Set
+* SADD
+* SCARD
+* SDIFF
+* SDIFFSTORE
+* SINTER
+* SINTERSTORE
+* SISMEMBER
+* SMEMBERS
+* SMOVE
+* SPOP
+* SRANDMEMBER
+* SREM
+* SSCAN
+* SUNION
+* SUNIONSTORE
+## Sorted Set
+* BZPOPMAX
+* BZPOPMIN
+* ZADD
+* ZCARD
+* ZCOUNT
+* ZINCRBY
+* ZINTERSTORE
+* ZLEXCOUNT
+* ZPOPMAX
+* ZPOPMIN
+* ZRANGE
+* ZRANGEBYLEX
+* ZRANGEBYSCORE
+* ZRANK
+* ZREM
+* ZREMRANGEBYLEX
+* ZREMRANGEBYRANK
+* ZREMRANGEBYSCORE
+* ZREVRANGE
+* ZREVRANGEBYLEX
+* ZREVRANGEBYSCORE
+* ZREVRANK
+* ZSCAN
+* ZSCORE
+* ZUNIONSTORE
+## Stream
+* XADD
+* XLEN
+* XPENDING
+* XRANGE
+* XREAD
+* XREADGROUP
+* XREVRANGE
+## Geo
+* GEOADD
+* GEODIST
+* GEOHASH
+* GEOPOS
+* GEORADIUS
+* GEORADIUSBYMEMBER
+## Hyperloglog
+* PFADD
+* PFCOUNT
+* PFMERGE
+## Keys
+* DEL
+* DUMP
+* EXISTS
+* EXPIRE
+* EXPIREAT
+* KEYS
+* MIGRATE
+* MOVE
+* OBJECT
+* PERSIST
+* PEXPIRE
+* PEXPIREAT
+* PTTL
+* RANDOMKEY
+* RENAME
+* RENAMENX
+* RESTORE
+* SCAN
+* SORT
+* TOUCH
+* TTL
+* TYPE
+* UNLINK
+## Pub/Sub
+* PSUBSCRIBE
+* PUBLISH
+* PUBSUB
+* PUNSUBSCRIBE
+* SUBSCRIBE
+* UNSUBSCRIBE
+## Scripting
+* EVAL
+* EVALSHA
+* SCRIPT DEBUG
+* SCRIPT EXISTS
+* SCRIPT FLUSH
+* SCRIPT KILL
+* SCRIPT LOAD
+## Server
+* BGSAVE
+* CLIENT GETNAME
+* CLIENT KILL
+* CLIENT LIST
+* CLIENT PAUSE
+* CLIENT REPLY
+* CLIENT SETNAME
+* CONFIG GET
+* CONFIG RESETSTAT
+* CONFIG REWRITE
+* CONFIG SET
+* DBSIZE
+* FLUSHALL
+* FLUSHDB
+* INFO
+* LASTSAVE
+* SAVE
+* SHUTDOWN
+* SLAVEOF
+* SLOWLOG
+* SYNC
+* TIME
+## Transaction
+* DISCARD
+* EXEC
+* MULTI
+* UNWATCH
+* WATCH 
+
 # Unsupported commands(Compared with Redis 3.2.0)
 * OBJECT - would be implemented in future version
 * DEBUG - would be implemented in future version
